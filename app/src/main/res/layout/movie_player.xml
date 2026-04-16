@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0B0B">
+
+    <!-- TOP BAR -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/player_topBar"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="#111111"
+        app:title="Meta Player"
+        app:titleCentered="true"
+        app:titleTextColor="@android:color/white"
+        app:navigationIcon="@drawable/back"
+        app:navigationIconTint="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- VIDEO CARD -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/videoCard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="14dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="#121212"
+        app:layout_constraintTop_toBottomOf="@id/player_topBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintDimensionRatio="16:9">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:use_controller="false"/>
+
+            <ImageButton
+                android:id="@+id/playPause"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_glass_button"
+                android:src="@drawable/play"
+                app:tint="@android:color/white"/>
+        </FrameLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- SEEK -->
+    <SeekBar
+        android:id="@+id/seekBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="6dp"
+        app:layout_constraintTop_toBottomOf="@id/videoCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- TIME -->
+    <TextView
+        android:id="@+id/timeText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="4dp"
+        android:text="00:00 / 01:45"
+        android:textColor="#BBBBBB"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/seekBar" />
+
+    <!-- ACTION PANEL -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/actionCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="14dp"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="#151515"
+        app:layout_constraintTop_toBottomOf="@id/timeText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- MUST WATCH -->
+            <LinearLayout
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content">
+
+                <CheckBox
+                    android:id="@+id/checkMustWatch"
+                    android:buttonTint="#00E5A8" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+
+                <TextView
+                    android:text="Must Watch"
+                    android:textColor="#DDDDDD"
+                    android:textSize="12sp" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+            </LinearLayout>
+
+            <!-- MUTE -->
+            <LinearLayout
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/btnMute"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/volume"
+                    app:tint="#00E5A8"/>
+
+                <TextView
+                    android:text="Sound"
+                    android:textColor="#DDDDDD"
+                    android:textSize="12sp" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+            </LinearLayout>
+
+            <!-- FULLSCREEN -->
+            <LinearLayout
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@+id/btn_filter"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/btn_filter"
+                    app:tint="#00E5A8"/>
+
+                <TextView
+                    android:text="Apply Filter"
+                    android:textColor="#DDDDDD"
+                    android:textSize="12sp" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- FILTER PANEL -->
+    <!-- FILTER PANEL -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/filterCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="14dp"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="#151515"
+        app:layout_constraintTop_toBottomOf="@id/actionCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="Content Filters"
+                android:textColor="#00E5A8"
+                android:textStyle="bold"
+                android:textSize="15sp" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+
+            <!-- Restrict Mode Spinner -->
+            <TextView
+                android:text="Restrict Mode"
+                android:textColor="#AAAAAA"
+                android:textSize="12sp"
+                android:layout_marginTop="14dp" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+
+            <Spinner
+                android:id="@+id/restrictSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/spinner_background"
+                android:paddingHorizontal="12dp"/>
+
+            <!-- Audio Filter Spinner -->
+            <TextView
+                android:text="Abusive Sound Filter"
+                android:textColor="#AAAAAA"
+                android:textSize="12sp"
+                android:layout_marginTop="14dp" android:layout_height="match_parent" android:layout_width="wrap_content"/>
+
+            <Spinner
+                android:id="@+id/abusiveSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/spinner_background"
+                android:paddingHorizontal="12dp"/>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
